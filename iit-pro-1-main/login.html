@@ -2679,9 +2679,12 @@
                   </div>
                   <div class="divider"></div>
                   <div style="display:flex;gap:9px;flex-wrap:wrap">
+                    <button class="btn btn-outline" style="display:inline-flex;align-items:center;gap:4px;"
+                      onclick="generateFinalPDF(true)"><i data-lucide="eye"
+                        style="width:14px;height:14px;"></i>Preview PDF</button>
                     <button class="btn btn-navy" style="display:inline-flex;align-items:center;gap:4px;"
-                      onclick="generateFinalPDF()"><i data-lucide="download"
-                        style="width:14px;height:14px;"></i>Generate Final PDF</button>
+                      onclick="generateFinalPDF(false)"><i data-lucide="download"
+                        style="width:14px;height:14px;"></i>Download Final PDF</button>
                     <button class="btn btn-teal" style="display:inline-flex;align-items:center;gap:4px;"
                       onclick="submitForReview()"><i data-lucide="send" style="width:14px;height:14px;"></i>Submit to
                       Authority</button>
@@ -2969,6 +2972,18 @@
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
+
+  <div id="modal-pdf-preview" class="modal-overlay">
+    <div class="modal" style="max-width: 900px; width: 95%; height: 90vh; display: flex; flex-direction: column; padding:0;">
+      <div class="modal-hd" style="padding: 16px 20px; border-bottom: 1px solid var(--border);">
+        <h3 style="margin:0; font-size: 16px; color: var(--text);">DSR PDF Preview</h3>
+        <button class="modal-close" onclick="closeModal('modal-pdf-preview')">×</button>
+      </div>
+      <div class="modal-bd" style="flex: 1; padding: 0; background: #525659;">
+        <iframe id="pdf-preview-iframe" style="width: 100%; height: 100%; border: none;"></iframe>
+      </div>
+    </div>
+  </div>
 
   
 <script src="js/api.js"></script>

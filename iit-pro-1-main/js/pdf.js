@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════
    PDF GENERATION & REVIEW
  ══════════════════════════════════════ */
-function generateFinalPDF() {
+function generateFinalPDF(previewOnly = false) {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
   const W=210, pad=15;
@@ -340,9 +340,16 @@ function generateFinalPDF() {
     doc.text(`Page ${p} of ${total}`, W-pad, 291, {align:'right'});
   }
 
-  const fname=`DSR-${dist}-${yr.replace('/','-')}-${new Date().toISOString().split('T')[0]}.pdf`;
-  doc.save(fname);
-  toast('PDF generated: '+fname,'success');
+  if (previewOnly) {
+    const pdfBlob = doc.output('bloburl');
+    document.getElementById('pdf-preview-iframe').src = pdfBlob;
+    document.getElementById('modal-pdf-preview').classList.add('open');
+    toast('PDF preview generated','success');
+  } else {
+    const fname=`DSR-${dist}-${yr.replace('/','-')}-${new Date().toISOString().split('T')[0]}.pdf`;
+    doc.save(fname);
+    toast('PDF downloaded: '+fname,'success');
+  }
 }
 
 function submitForReview() { toast('Report submitted to authority dashboard!','success'); }
@@ -370,7 +377,7 @@ function renderAuthorityReports() {
           <span class="badge badge-teal" style="display:inline-flex;align-items:center;gap:4px;"><i data-lucide="check-circle-2" style="width:12px;height:12px;"></i>${r.done}/5 signed</span>
           <span class="badge badge-navy" style="display:inline-flex;align-items:center;gap:4px;"><i data-lucide="file-text" style="width:12px;height:12px;"></i>${r.sections} sections</span>
           <div style="flex:1"></div>
-          <button class="btn btn-outline btn-sm" onclick="toast('PDF preview opened','info')">👁 Preview</button>
+          <button class="btn btn-outline btn-sm" onclick="generateFinalPDF(true)">👁 Preview</button>
           <button class="btn btn-navy btn-sm" onclick="toast('DSR-${r.district}-2025-26.pdf downloading...','info')">Download</button>
           <button class="btn btn-saffron btn-sm" onclick="openAuthoritySign(${r.id},'${r.title}')">Sign Now</button>
         </div>
