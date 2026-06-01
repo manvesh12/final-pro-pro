@@ -685,7 +685,11 @@
               <div class="page-title">Front Matter</div>
               <div class="page-sub">Cover page, preface, content page, certificate of compliance & acknowledgements
               </div>
-            </div><span class="section-status ss-active"></span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-outline btn-sm" onclick="generateFinalPDF(true)" style="display:inline-flex;align-items:center;gap:4px;"><i data-lucide="eye" style="width:14px;height:14px;"></i> Preview PDF</button>
+              <span class="section-status ss-active"></span>
+            </div>
           </div>
           <div class="g2">
             <div>
@@ -792,10 +796,13 @@
               <div class="page-sub">10 chapters as per EMGSM 2020 · Edit headings and summaries · Upload chapter PDFs
               </div>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;"><button class="btn btn-outline btn-sm"
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-outline btn-sm" onclick="generateFinalPDF(true)" style="display:inline-flex;align-items:center;gap:4px;"><i data-lucide="eye" style="width:14px;height:14px;"></i> Preview PDF</button>
+              <button class="btn btn-outline btn-sm"
                 onclick="addChapter()">+ Add Chapter</button><span class="section-status ss-active"
                 style="display:inline-flex;align-items:center;gap:4px;"><i data-lucide="clock"
-                  style="width:12px;height:12px;"></i>In Progress</span></div>
+                  style="width:12px;height:12px;"></i>In Progress</span>
+            </div>
           </div>
           <div id="chapter-list"></div>
         </div>
